@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evas Aromas | Essência da Natureza</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fontes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    colors: {
+                        eva: {
+                            50: '#f2fcf5',
+                            100: '#e1f7e6',
+                            200: '#c3ebcd',
+                            300: '#95d9a8',
+                            400: '#5ebb7d',
+                            500: '#399f5e',
+                            600: '#2b8048',
+                            700: '#25663c',
+                            800: '#215133',
+                            900: '#1b432d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações e ajustes finos */
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.828-1.415 1.415-.828-.828-.828.828-1.415-1.415.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM22.485 0l.83.828-1.415 1.415-.828-.828-.828.828-1.415-1.415.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM0 22.485l.828.83-1.415 1.415-.828-.828-.828.828L-2.83 22.485l.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM0 54.627l.828.83-1.415 1.415-.828-.828-.828.828L-2.83 54.627l.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM54.627 60l.83.828-1.415 1.415-.828-.828-.828.828-1.415-1.415.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM22.485 60l.83.828-1.415 1.415-.828-.828-.828.828-1.415-1.415.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM0 82.485l.828.83-1.415 1.415-.828-.828-.828.828L-2.83 82.485l.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM0 114.627l.828.83-1.415 1.415-.828-.828-.828.828L-2.83 114.627l.828-.828-.828-.828 1.415-1.415.828.828.828-.828 1.415 1.415-.828.828zM60 0h60v60H60V0z' fill='%232b8048' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Notificação Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #2b8048;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 50;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body class="bg-eva-50 font-sans text-gray-700 overflow-x-hidden leaf-pattern">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="leaf" class="h-8 w-8 text-eva-600 mr-2"></i>
+                    <span class="font-serif text-2xl font-bold text-eva-800">Evas Aromas</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-eva-600 font-medium transition-colors">Início</a>
+                    <a href="#produtos" class="text-gray-600 hover:text-eva-600 font-medium transition-colors">Produtos</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-eva-600 font-medium transition-colors">Sobre Nós</a>
+                    <a href="#contato" class="text-gray-600 hover:text-eva-600 font-medium transition-colors">Contato</a>
+                    
+                    <button class="relative p-2 text-gray-600 hover:text-eva-600 transition-colors">
+                        <i data-lucide="shopping-bag" class="h-6 w-6"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-eva-600 rounded-full opacity-0 transition-opacity">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-eva-600 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-eva-600 hover:bg-eva-50">Início</a>
+                <a href="#produtos" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-eva-600 hover:bg-eva-50">Produtos</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-eva-600 hover:bg-eva-50">Sobre Nós</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-eva-600 hover:bg-eva-50">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image com Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1602167623971-89758cb12328?q=80&w=2070&auto=format&fit=crop" alt="Velas e Aromas" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-eva-900/80 to-eva-800/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in">
+            <div class="inline-block p-2 px-4 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm tracking-widest mb-4 uppercase border border-white/30">
+                Artesanal & Natural
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Essência da Natureza <br/> <span class="text-eva-200">na sua Casa</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto font-light">
+                Velas aromáticas, difusores e sabonetes feitos à mão para transformar o seu ambiente em um refúgio de paz.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#produtos" class="px-8 py-4 bg-eva-500 hover:bg-eva-600 text-white rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center">
+                    Ver Coleção
+                    <i data-lucide="arrow-right" class="ml-2 h-5 w-5"></i>
+                </a>
+                <a href="#sobre" class="px-8 py-4 bg-transparent border-2 border-white text-white hover:bg-white hover:text-eva-800 rounded-full font-semibold transition-all flex items-center justify-center">
+                    Nossa História
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores / Diferenciais -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-2xl hover:shadow-xl transition-shadow bg-eva-50 border border-eva-100">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-eva-100 text-eva-600 mb-6">
+                        <i data-lucide="heart-handshake" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Feito à Mão</h3>
+                    <p class="text-gray-600">Cada produto é produzido artesanalmente com cuidado e atenção aos mínimos detalhes.</p>
+                </div>
+                <div class="p-6 rounded-2xl hover:shadow-xl transition-shadow bg-eva-50 border border-eva-100">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-eva-100 text-eva-600 mb-6">
+                        <i data-lucide="leaf" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">100% Natural</h3>
+                    <p class="text-gray-600">Utilizamos ceras vegetais, óleos essenciais puros e ingredientes livres de parabenos.</p>
+                </div>
+                <div class="p-6 rounded-2xl hover:shadow-xl transition-shadow bg-eva-50 border border-eva-100">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-eva-100 text-eva-600 mb-6">
+                        <i data-lucide="recycle" class="h-8 w-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Eco-friendly</h3>
+                    <p class="text-gray-600">Embalagens recicláveis e processos que respeitam o meio ambiente. Sustentabilidade é nossa meta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos" class="py-20 bg-eva-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-eva-600 font-bold tracking-wider uppercase text-sm">Nossos Produtos</span>
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2 mb-4">Favoritos da Evas Aromas</h2>
+                <div class="h-1 w-20 bg-eva-400 mx-auto rounded-full"></div>
+                
+                <!-- Filtros (Visual apenas) -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button class="px-6 py-2 rounded-full bg-eva-600 text-white shadow-md text-sm font-medium">Todos</button>
+                    <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-eva-100 border border-gray-200 text-sm font-medium transition-colors">Velas</button>
+                    <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-eva-100 border border-gray-200 text-sm font-medium transition-colors">Difusores</button>
+                    <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-eva-100 border border-gray-200 text-sm font-medium transition-colors">Sabonetes</button>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+                <!-- Os produtos serão inseridos aqui via JavaScript -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-eva-700 font-bold hover:text-eva-900 transition-colors border-b-2 border-eva-400 pb-1">
+                    Ver todos os produtos <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="relative mb-12 lg:mb-0">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-eva-100 rounded-full z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-eva-200 rounded-full z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?q=80&w=2670&auto=format&fit=crop" alt="Artesã fazendo velas" class="relative rounded-2xl shadow-2xl z-10 w-full h-[500px] object-cover">
+                </div>
+                
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mb-6">A Alma da Evas Aromas</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Nascemos do desejo de trazer mais calma e conforto para a rotina agitada. Acreditamos que um aroma tem o poder de mudar o dia de alguém, evocando memórias e criando novos momentos de paz.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Na Evas Aromas, cada vela derramada, cada difusor misturado e cada sabonete cortado carrega nossa dedicação. Valorizamos a transparência, o respeito aos animais e o amor pela natureza que nos fornece as matérias-primas.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="text-eva-500 h-6 w-6 mr-3"></i>
+                            <span class="text-gray-700 font-medium">Livre de Crueldade (Cruelty Free)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="text-eva-500 h-6 w-6 mr-3"></i>
+                            <span class="text-gray-700 font-medium">Embalagens Biodegradáveis</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="text-eva-500 h-6 w-6 mr-3"></i>
+                            <span class="text-gray-700 font-medium">Apoio a produtores locais</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="py-16 bg-eva-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <i data-lucide="quote" class="h-12 w-12 text-eva-300 mx-auto mb-6 opacity-50"></i>
+            <h2 class="font-serif text-3xl font-bold mb-10">O que nossos clientes dizem</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-eva-700/50 p-6 rounded-xl backdrop-blur-sm border border-eva-600">
+                    <p class="italic mb-4">"A vela de Lavanda mudou minhas noites de sono. O cheiro é suave e extremamente relaxante. Virei cliente fiel!"</p>
+                    <div class="flex items-center justify-center">
+                        <div class="font-bold text-eva-200">- Ana Silva</div>
+                    </div>
+                    <div class="flex justify-center mt-2 text-yellow-400">★★★★★</div>
+                </div>
+                <div class="bg-eva-700/50 p-6 rounded-xl backdrop-blur-sm border border-eva-600">
+                    <p class="italic mb-4">"O difusor de Bamboo deixa a casa com cheiro de loja chique. A entrega foi super rápida e a embalagem é um mimo."</p>
+                    <div class="flex items-center justify-center">
+                        <div class="font-bold text-eva-200">- Carlos Mendes</div>
+                    </div>
+                    <div class="flex justify-center mt-2 text-yellow-400">★★★★★</div>
+                </div>
+                <div class="bg-eva-700/50 p-6 rounded-xl backdrop-blur-sm border border-eva-600">
+                    <p class="italic mb-4">"Sabonetes hidratantes de verdade. Minha pele agradece e o cheiro fica por horas. Recomendo muito!"</p>
+                    <div class="flex items-center justify-center">
+                        <div class="font-bold text-eva-200">- Mariana Costa</div>
+                    </div>
+                    <div class="flex justify-center mt-2 text-yellow-400">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-serif text-3xl font-bold text-gray-900 mb-4">Fique por dentro das novidades</h2>
+            <p class="text-gray-600 mb-8">Cadastre-se para receber ofertas exclusivas e dicas de aromaterapia.</p>
+            <form class="flex flex-col sm:flex-row gap-4 justify-center" onsubmit="event.preventDefault(); alert('Obrigado por se inscrever!');">
+                <input type="email" placeholder="Seu melhor e-mail" class="px-6 py-3 rounded-full border border-gray-300 focus:outline-none focus:border-eva-500 focus:ring-2 focus:ring-eva-200 w-full sm:w-auto flex-1">
+                <button type="submit" class="px-8 py-3 bg-eva-600 text-white rounded-full font-bold hover:bg-eva-700 transition-colors shadow-lg">
+                    Inscrever-se
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-eva-50 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Marca -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="leaf" class="h-6 w-6 text-eva-600 mr-2"></i>
+                        <span class="font-serif text-xl font-bold text-eva-800">Evas Aromas</span>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Levando a essência da natureza para o seu lar através de aromas únicos e produtos sustentáveis.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-eva-600 transition-colors"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-eva-600 transition-colors"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-eva-600 transition-colors"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="font-serif font-bold text-gray-900 mb-4">Loja</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-eva-600">Velas Aromáticas</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Difusores</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Home Spray</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Sabonetes Líquidos</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Kits Presente</a></li>
+                    </ul>
+                </div>
+
+                <!-- Institucional -->
+                <div>
+                    <h4 class="font-serif font-bold text-gray-900 mb-4">Empresa</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-eva-600">Sobre Nós</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Nossos Valores</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Política de Privacidade</a></li>
+                        <li><a href="#" class="hover:text-eva-600">Trocas e Devoluções</a></li>
+                        <li><a href="#" class="hover:text-eva-600">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div>
+                    <h4 class="font-serif font-bold text-gray-900 mb-4">Contato</h4>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="h-4 w-4 mr-2 mt-1 text-eva-500"></i>
+                            <span>Rua das Flores, 123 - Jardins<br>São Paulo, SP</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="h-4 w-4 mr-2 text-eva-500"></i>
+                            <span>(11) 99999-8888</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="h-4 w-4 mr-2 text-eva-500"></i>
+                            <span>contato@evasaromas.com.br</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-eva-200 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-xs text-gray-500">© 2023 Evas Aromas. Todos os direitos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <i data-lucide="credit-card" class="h-6 w-6 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast">Item adicionado ao carrinho!</div>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar ícones
+        lucide.createIcons();
+
+        // Dados dos Produtos
+        const products = [
+            {
+                id: 1,
+                name: "Vela Aromática Lavanda",
+                price: 45.90,
+                category: "Velas",
+                image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1974&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Difusor de Varetas Bamboo",
+                price: 58.00,
+                category: "Difusores",
+                image: "https://images.unsplash.com/photo-1616615525948-4389c7482f6f?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Sabonete Líquido Alecrim",
+                price: 32.50,
+                category: "Sabonetes",
+                image: "https://images.unsplash.com/photo-1600456578330-9b37803e488d?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Home Spray Capim Limão",
+                price: 42.00,
+                category: "Home Spray",
+                image: "https://images.unsplash.com/photo-1635858057271-92f76722d326?q=80&w=2071&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Kit Spa Completo",
+                price: 145.00,
+                category: "Kits",
+                image: "https://images.unsplash.com/photo-1544367563-12123d8965cd?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Vela Vanilla & Canela",
+                price: 48.90,
+                category: "Velas",
+                image: "https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Óleo Essencial Eucalipto",
+                price: 28.00,
+                category: "Óleos",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5e84d8c?q=80&w=1974&auto=format&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Sais de Banho Relax",
+                price: 35.90,
+                category: "Banho",
+                image: "https://images.unsplash.com/photo-1619888985160-5f2195f33f67?q=80&w=2070&auto=format&fit=crop"
+            },
+        ];
+
+        // Renderizar Produtos
+        const productGrid = document.getElementById('product-grid');
+        
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col';
+            productCard.innerHTML = `
+                <div class="relative overflow-hidden h-64">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <button onclick="addToCart('${product.name}')" class="absolute bottom-4 right-4 bg-white text-eva-600 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all hover:bg-eva-600 hover:text-white">
+                        <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                    </button>
+                    <span class="absolute top-4 left-4 bg-eva-50 text-eva-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">${product.category}</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2 group-hover:text-eva-600 transition-colors cursor-pointer">${product.name}</h3>
+                    <div class="mt-auto flex justify-between items-center">
+                        <span class="text-lg font-bold text-eva-700">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+                        <div class="flex text-yellow-400 text-xs">
+                            <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                            <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                            <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                            <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                            <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+            productGrid.appendChild(productCard);
+        });
+        
+        // Re-inicializar ícones após adicionar HTML dinâmico
+        lucide.createIcons();
+
+        // Lógica do Menu Mobile
+        const btnMobile = document.getElementById('mobile-menu-btn');
+        const menuMobile = document.getElementById('mobile-menu');
+
+        btnMobile.addEventListener('click', () => {
+            menuMobile.classList.toggle('hidden');
+        });
+
+        // Lógica do Carrinho (Simples)
+        let cartItems = 0;
+        const cartCount = document.getElementById('cart-count');
+
+        function addToCart(productName) {
+            cartItems++;
+            cartCount.innerText = cartItems;
+            cartCount.classList.remove('opacity-0');
+            
+            // Animação do botão
+            cartCount.classList.add('scale-125');
+            setTimeout(() => cartCount.classList.remove('scale-125'), 200);
+
+            showToast(`${productName} adicionado à sacola!`);
+        }
+
+        // Lógica do Toast
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Mudança de cor do Navbar ao rolar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-white/90', 'bg-white');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white', 'bg-white/90');
+            }
+        });
+
+    </script>
+</body>
+</html>
